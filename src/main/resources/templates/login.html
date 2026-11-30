@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · Ledger.</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/app.css"></head>
+<body class="login-page"><main class="login-layout">
+  <section class="login-story"><a class="wordmark" href="/">Ledger.</a><div><span class="eyebrow">A clearer view of your banking</span><h1>Every entry.<br>In balance.</h1><p>A considered workspace for customers, accounts, and the transactions that connect them.</p></div><span class="login-foot">CAD · Local banking simulation</span></section>
+  <section class="login-panel"><div class="login-card"><span class="eyebrow">Employee workspace</span><h2>Welcome back.</h2><p class="muted">Sign in with your employee credentials.</p>
+  <p th:if="${param.error}" class="notice error" role="alert">The username or password is incorrect, or this employee is disabled.</p>
+  <p th:if="${param.logout}" class="notice">You have been signed out.</p>
+  <form th:action="@{/login}" method="post" class="stack"><label>Username<input name="username" autocomplete="username" required autofocus></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="button primary" type="submit">Sign in <span aria-hidden="true">↗</span></button></form>
+  <p class="login-note">Authorized employees only. This application uses fictional customers and simulated money.</p></div></section>
+</main></body></html>

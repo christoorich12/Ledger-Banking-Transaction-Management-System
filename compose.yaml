@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ledger_db}
+      POSTGRES_USER: ${DB_USERNAME:-ledger_app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ledger_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-ledger_db}
+      DB_USERNAME: ${DB_USERNAME:-ledger_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      LEDGER_ADMIN_USERNAME: ${LEDGER_ADMIN_USERNAME:-manager}
+      LEDGER_ADMIN_PASSWORD: ${LEDGER_ADMIN_PASSWORD:?Set LEDGER_ADMIN_PASSWORD in .env}
+      LEDGER_DEMO: ${LEDGER_DEMO:-false}
+    ports:
+      - "127.0.0.1:8080:8080"
+volumes:
+  ledger_data:
