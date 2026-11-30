@@ -15,9 +15,19 @@ jobs:
           java-version: "21"
           cache: maven
       - run: chmod +x mvnw
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm test
       - run: ./mvnw -B verify
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: failure()
+        continue-on-error: true
         with:
           name: test-results
-          path: target/surefire-reports/
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+          retention-days: 3
+          if-no-files-found: ignore
